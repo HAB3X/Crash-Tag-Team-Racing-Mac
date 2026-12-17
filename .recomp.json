@@ -1,0 +1,15 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Crash Tag Team Racing",
+  "wikidata": "Q869522",
+  "project": "Crash Tag Team Racing for Mac",
+  "system": "PS2",
+  "type": "recomp",
+  "status": "in-progress",
+  "targets": ["macOS"],
+  "approach": "Static recompilation of the PS2 game to native code on a shared PS2 runtime, not emulated.",
+  "original": {"region": "USA", "serial": "SLUS-21191"},
+  "maintainers": [
+    {"name": "HAB3X", "link": "https://github.com/HAB3X"}
+  ]
+}
