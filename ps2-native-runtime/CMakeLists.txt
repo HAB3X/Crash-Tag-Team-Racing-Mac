@@ -90,9 +90,18 @@ add_executable(ps2_ipu_movie EXCLUDE_FROM_ALL
     runtime/tests/ipu/main.cpp
     runtime/tests/ipu/player.cpp
     runtime/tests/ipu/sfd.cpp
+    runtime/tests/nogame.cpp
 )
 target_link_libraries(ps2_ipu_movie PRIVATE ps2runtime)
 target_compile_options(ps2_ipu_movie PRIVATE -O2 -g -Wall)
+
+# The settings folder's test (runtime/tests/settings/main.cpp): built when asked, `ninja ps2_settings_folder`
+add_executable(ps2_settings_folder EXCLUDE_FROM_ALL
+    runtime/tests/nogame.cpp
+    runtime/tests/settings/main.cpp
+)
+target_link_libraries(ps2_settings_folder PRIVATE ps2runtime)
+target_compile_options(ps2_settings_folder PRIVATE -O2 -g -Wall)
 
 # ps2_recompile(TARGET CONFIG file.toml DISC image EXECUTABLE name [FILES n])
 #

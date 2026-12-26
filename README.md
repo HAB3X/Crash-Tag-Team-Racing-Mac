@@ -13,6 +13,22 @@ choose Open, then pick your own USA disc image (SLUS-21191). No game data is inc
 
 Controls and options: [docs/PLAYING.md](docs/PLAYING.md).
 
+## RecompLauncher
+
+The game is set up to work with [RecompLauncher](https://recomplauncher.com), a free app that sets up and starts recompiled
+games. This starts with the first release after 0.1.0: older downloads don't have the file it reads
+(`recomplauncher.json`).
+
+1. Unzip the download into a folder of its own. In RecompLauncher, open Settings, Developers and turn on Developer tools. Then
+   choose **Add a build** and pick that folder. (This project isn't in RecompLauncher's catalog yet. The entry there for the
+   same game is someone else's project.)
+2. Choose your own USA disc image (SLUS-21191), as an `.iso`.
+   RecompLauncher checks its serial number.
+3. Press Play. The game opens straight away.
+
+You need an Apple-silicon Mac with macOS 26 or later. RecompLauncher keeps your saves and settings in the game's own folder and
+backs them up. It doesn't bring over saves you made by opening the app yourself.
+
 ## What works
 
 - Menus, the park on foot and the races

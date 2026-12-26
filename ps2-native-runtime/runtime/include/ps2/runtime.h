@@ -67,7 +67,8 @@ typedef struct Ps2GameInfo
     int settingCount;
     const Ps2GameAction* actions;
     int actionCount;
-    // Optional. The settings folder's name in ~/Library/Application Support (the saves, the options, the disc's path);
+    // Optional. The settings folder's name in ~/Library/Application Support, or in RecompLauncher's folder ($RECOMPLAUNCHER_DATA)
+    // when that's set (the saves, the options, the disc's path);
     // NULL: "PS2 Native Runtime/<executable>"
     const char* folder;
     // Optional. Nonzero: the game's own pause menu is kept. The menu key (Escape) is then Start (a game with controls of its own has none: it binds Escape itself), F10 opens the PC options, a gamepad's Back is Select,

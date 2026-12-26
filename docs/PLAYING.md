@@ -21,6 +21,9 @@
 | Settings | `options.txt`, `graphics.txt`, `bindings.txt` |
 | Disc path | `disc_image.txt` |
 
+Started by [RecompLauncher](https://recomplauncher.com), the game keeps these files in the launcher's folder for the game instead:
+`recompdata/Crash Tag Team Racing/`.
+
 ## Controls
 
 Controllers work out of the box. Keyboard and mouse:

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Crash Tag Team Racing",
+  "repo": "HAB3X/Crash-Tag-Team-Racing-Mac",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your disc image of Crash Tag Team Racing (USA), serial SLUS-21191",
+      "help": "An .iso. The European and Japanese releases and the PSP version don't work.",
+      "role": "game",
+      "formats": [{ "type": "file", "extensions": ["iso"] }],
+      "check": { "iso9660": "SLUS_211.91", "ids": ["SLUS-21191"] }
+    }
+  ],
+  "start": {
+    "program": ["Crash Tag Team Racing.app"],
+    "args": ["--disc", "{input:game}"],
+    "opens": "game"
+  },
+  "saves": [
+    "{data}/Crash Tag Team Racing/memcards",
+    "{data}/Crash Tag Team Racing/options.txt",
+    "{data}/Crash Tag Team Racing/bindings.txt",
+    "{data}/Crash Tag Team Racing/graphics.txt"
+  ],
+  "folders": {
+    "data": [{ "path": "{data}/Crash Tag Team Racing" }]
+  },
+  "actions": [
+    { "id": "data", "label": "Open Saves and Settings", "open": "data" }
+  ],
+  "system": {
+    "macos": { "version": "26", "graphics": { "opengl": "3.3" } }
+  }
+}

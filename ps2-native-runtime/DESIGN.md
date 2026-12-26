@@ -419,6 +419,10 @@ frames however fast the host draws and loads. The memory cards are folders, `por
 `~/Library/Application Support/PS2 Native Runtime/<executable>/memcards`): port 0's card is always in, port 1's when its folder
 exists. A save is the game's own directory of files, as on the card.
 
+RecompLauncher sets `RECOMPLAUNCHER_DATA`, the folder for everything a game writes. The settings folder (settings, saves, the
+disc's path) is then made in it instead of in `~/Library/Application Support`. `--settings` wins over it, and without it nothing
+changes. `ninja ps2_settings_folder` builds the test (`runtime/tests/settings/`), which needs no disc.
+
 Biohazard Outbreak (SDK 2.8 and 3.0) uses the newer libpad2, libmc2 and libdbc instead of libpad and libmc. They all go through
 the Dbc_Manager on the IOP (dbcman.irx), which the runtime stands in for at its RPC protocol, the EE's libraries running
 unchanged (the game calls libdbc itself too). dbcman keeps up to 16 devices, each registered by a driver module and connected

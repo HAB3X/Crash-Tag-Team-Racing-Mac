@@ -27,6 +27,18 @@ std::string WindowTitle()
 
 namespace
 {
+// The folder the games' settings folders are in: the one RecompLauncher gives (RECOMPLAUNCHER_DATA) when it starts the game,
+// else ~/Library/Application Support
+std::string SettingsRoot()
+{
+    if (const char* data = getenv("RECOMPLAUNCHER_DATA"); data != nullptr && *data != '\0')
+    {
+        return std::string(data) + "/";
+    }
+    const char* home = getenv("HOME");
+    return std::string(home != nullptr ? home : ".") + "/Library/Application Support/";
+}
+
 void Usage(const char* program)
 {
     fprintf(stderr,
@@ -408,15 +420,14 @@ int ps2_main(int argc, char** argv, const Ps2GameInfo* game)
     }
     g_logMask = g_options.logMask;
     g_game = game;
-    // ~/Library/Application Support/<the game's folder>/: the settings, the disc's path, and the memory cards in memcards/.
+    // <SettingsRoot>/<the game's folder>/: the settings, the disc's path, and the memory cards in memcards/.
     // A game that names its folder takes over the runtime's default one (PS2 Native Runtime/<executable>) if it's there
-    const char* home = getenv("HOME");
-    std::string support = std::string(home != nullptr ? home : ".") + "/Library/Application Support/";
-    std::string fallback = support + "PS2 Native Runtime/" + game->executable;
+    std::string root = SettingsRoot();
+    std::string fallback = root + "PS2 Native Runtime/" + game->executable;
     bool chosen = !g_options.settingsDir.empty(); // --settings
     if (!chosen)
     {
-        g_options.settingsDir = game->folder != nullptr ? support + game->folder : fallback;
+        g_options.settingsDir = game->folder != nullptr ? root + game->folder : fallback;
     }
     {
         std::error_code ec;
